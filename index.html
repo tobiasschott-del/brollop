@@ -114,12 +114,15 @@
   }
   .gallery::-webkit-scrollbar { display: none; }
   .gallery:focus-visible { outline: 1px solid var(--line); outline-offset: 4px; }
-  .gallery figure { margin: 0; flex: 0 0 auto; scroll-snap-align: center; }
-  .gallery img {
-    display: block; height: 19rem; width: auto; max-width: calc(100vw - 4.5rem); object-fit: cover;
-    border: 1px solid var(--line); padding: .35rem;
+  .gallery figure {
+    margin: 0; flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always;
+    height: min(78vh, 28rem); display: flex; align-items: center; justify-content: center;
   }
-  @media (min-width: 44rem) { .gallery img { height: 26rem; max-width: none; } }
+  .gallery img {
+    display: block; box-sizing: border-box; max-width: 100%; max-height: 100%; width: auto; height: auto;
+    object-fit: contain; border: 1px solid var(--line); padding: .35rem;
+  }
+  @media (min-width: 44rem) { .gallery figure { height: min(78vh, 36rem); } }
   .car-btn {
     position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
     width: 2.8rem; height: 2.8rem; padding: 0; border-radius: 50%;
@@ -345,7 +348,7 @@
     const next = document.querySelector(".car-btn.next");
     if (!track || !prev || !next) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const step = () => Math.max(track.clientWidth * 0.8, 200);
+    const step = () => track.clientWidth;
     const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reduce ? "auto" : "smooth" });
     const update = () => {
       prev.disabled = track.scrollLeft <= 4;
