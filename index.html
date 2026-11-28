@@ -146,9 +146,17 @@
 
   .cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
   .card { padding: 1.75rem; border: 1px solid var(--line); }
+  @media (min-width: 56rem) { .cards { grid-template-columns: repeat(6, 1fr); } .cards > .card { grid-column: span 2; } .cards > .card:nth-child(n+4) { grid-column: span 3; } }
   .card h3 { text-transform: uppercase; letter-spacing: .2em; font-size: .95rem; margin-bottom: .7rem; }
   .card p { margin: 0 0 .7rem; color: var(--muted); }
   .card p:last-child { margin-bottom: 0; }
+  .card.toast { margin-top: 1.5rem; display: grid; gap: 1.5rem; align-items: center; justify-items: center; text-align: center; }
+  .card.toast img { display: block; width: 100%; max-width: 15rem; height: auto; border: 1px solid var(--line); padding: .35rem; }
+  .card.toast .toast-text { max-width: 30rem; }
+  .card.toast .toast-name { font-size: 1.2rem; color: var(--ink); }
+  @media (min-width: 44rem) {
+    .card.toast { grid-template-columns: 15rem 1fr; gap: 2.5rem; justify-items: start; text-align: left; padding: 1.75rem 2rem; }
+  }
 
 
   .contacts { text-align: center; margin: 2rem 0 0; }
@@ -298,13 +306,16 @@
         <p>Vi älskar era små, men just den här dagen vill vi fira i vuxet sällskap och hoppas att ni passar på att njuta av en barnfri kväll. Ammande spädbarn är förstås varmt välkomna.</p>
       </div>
       <div class="card">
-        <h3>Tal &amp; överraskningar</h3>
-        <p>Vill ni hålla tal eller bidra med något festligt under middagen eller kvällen? Kontakta vår toastmadame:</p>
-        <p>Angelica Lindblad<br><a href="tel:+46730733126">073-073 31 26</a></p>
-      </div>
-      <div class="card">
         <h3>Presenter</h3>
         <p>Er närvaro är den finaste presenten vi kan önska oss. Present till bidrag av bröllopsresa eller en tur med rymdraket till månen mottages varmt.</p>
+      </div>
+    </div>
+    <div class="card toast">
+      <img src="images/angelica.jpg" width="675" height="900" loading="lazy" alt="Angelica Lindblad, vår toastmadame, i solglasögon vid ett bord utomhus i Visby">
+      <div class="toast-text">
+        <h3>Tal &amp; överraskningar</h3>
+        <p>Vill ni hålla tal eller bidra med något festligt under middagen eller kvällen? Kontakta vår toastmadame:</p>
+        <p class="toast-name">Angelica Lindblad<br><a href="tel:+46730733126">073-073 31 26</a></p>
       </div>
     </div>
   </div>
